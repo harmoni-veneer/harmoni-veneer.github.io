@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmoni Veneer</title>
+<meta name="description" content="Harmoni Veneer (PT Bukit Damai Harmoni), Jakarta Barat. Veneer kayu lokal, impor, dan rekon sejak 1996, jasa hot press laminating, marquetry, dan CNC/laser cutting.">
+<link rel="icon" href="logo.png">
+<style>
+/*
+  VOICE   tenang, editorial, seperti katalog pemasok kayu Eropa: banyak ruang putih, foto material besar
+  IDEA    buku contoh veneer: setiap bagian membuka satu lembar kayu selebar layar
+  PICTURE foto asli gudang dan lembaran veneer, penuh dari tepi ke tepi
+  COLOUR  putih, tinta cokelat walnut gelap, merah logo hanya untuk tautan; footer walnut gelap
+  TYPE    Montserrat (sama dengan aplikasi), judul besar 600, teks 300–400
+*/
+@font-face{font-family:"Montserrat";font-weight:100 900;src:url(fonts/montserrat.woff) format("woff");font-display:swap}
+:root{--bg:#fff;--ink:#231C17;--muted:#6F655C;--line:#E7E1DA;--soft:#F5F2EE;--red:#A8222F;--walnut:#2A211B;--f:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--f);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.25rem)}
+h3{font-size:1.3rem;letter-spacing:-.015em}
+p{margin:0 0 18px}
+.muted{color:var(--muted)}
+.more{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem;text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:1px solid var(--ink)}
+.more:hover{color:var(--red);border-color:var(--red)}
+.more svg{width:16px;height:16px;transition:transform .2s}
+.more:hover svg{transform:translateX(4px)}
+
+/* kepala halaman: transparan di atas foto, putih setelah digulir */
+.top{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.top.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:34px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:6px}
+.brand b{font-weight:600;font-size:1.08rem;letter-spacing:-.01em}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{text-decoration:none;font-size:.95rem;font-weight:500;opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .login{border:1px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}
+.nav .login:hover{text-decoration:none;background:rgba(255,255,255,.16)}
+.top.solid .nav .login:hover{background:var(--soft)}
+.menu{display:none;background:none;border:0;color:inherit;font:600 .9rem var(--f);gap:8px;align-items:center;cursor:pointer;padding:10px 0}
+
+/* hero: foto bergantian penuh layar */
+.hero{position:relative;height:100svh;min-height:560px;color:#fff;overflow:hidden;background:var(--walnut)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 7s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.45) 0%,rgba(20,15,12,0) 30%,rgba(20,15,12,.15) 55%,rgba(20,15,12,.72) 100%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,90px)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:600;letter-spacing:-.04em;max-width:14ch;margin-bottom:22px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-row p{max-width:44ch;margin:0;font-size:1.05rem;opacity:.92}
+.dots{display:flex;gap:10px}
+.dots button{width:34px;height:3px;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.dots button.on{background:#fff}
+.hero .more{color:#fff;border-color:#fff}
+
+/* bagian */
+.band{padding:clamp(72px,11vw,150px) 0}
+.intro{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:end}
+.intro p{font-size:1.12rem;font-weight:300}
+.bleed{height:clamp(260px,46vw,620px);background-size:cover;background-position:center}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.split .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.split .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.split .pics img:last-child{margin-top:22%}
+.label{display:block;color:var(--red);font-weight:600;font-size:.92rem;margin-bottom:16px}
+
+/* galeri contoh: geser ke samping */
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.gal-nav{display:flex;gap:10px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.gal-nav button:hover{border-color:var(--ink)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,48px) 12px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.gal::-webkit-scrollbar{display:none}
+.sw{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start;margin:0;text-decoration:none}
+.sw img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:filter .3s}
+.sw:hover img{filter:brightness(1.06)}
+.sw figcaption{padding-top:12px;font-size:.95rem;line-height:1.4}
+.sw figcaption span{display:block;color:var(--muted);font-size:.85rem}
+
+/* layanan: kartu dengan foto */
+.soft{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin-top:48px}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:.98rem}
+.bahan{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.bahan p{margin:0;color:var(--muted)}
+
+.species{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:40px}
+.species ul{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:24px}
+.species li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+
+/* kontak & footer */
+.foot{background:var(--walnut);color:#EDE4D9}
+.foot .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
+.foot h2{color:#fff;margin-bottom:22px}
+.foot .lead{color:#C9BBAC;font-weight:300;font-size:1.08rem;max-width:40ch}
+.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--walnut);border-radius:999px;padding:14px 26px;font-weight:600;text-decoration:none;margin-top:10px}
+.cta:hover{background:#F1E6D6}
+.cta svg{width:20px;height:20px}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:14px 20px;margin:6px 0 0}
+.dl dt{color:#9C8E80;font-size:.9rem}
+.dl dd{margin:0}
+.dl a{text-decoration:none;border-bottom:1px solid #5A4A3E}
+.dl a:hover{border-color:#fff}
+.map{grid-column:1/-1;height:340px;border:0;width:100%;filter:grayscale(1) contrast(.9) opacity(.85)}
+.legal{border-top:1px solid #45372E;margin-top:clamp(48px,7vw,90px);padding:26px 0 34px;font-size:.88rem;color:#9C8E80}
+.legal .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.legal a{color:#C9BBAC}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:none;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:900px){
+  .intro,.split,.species,.foot .wrap,.bahan{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .card{display:grid;grid-template-columns:40% 1fr;gap:18px;align-items:start}
+  .card img{margin:0}
+}
+@media (max-width:720px){
+  .top .wrap{height:68px}
+  .menu{display:inline-flex}
+  .nav{display:none;position:fixed;inset:68px 0 auto;background:#fff;color:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 22px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .nav .login{margin-top:14px;text-align:center;border-radius:999px;border:1px solid var(--ink)}
+  .top.open{background:#fff;color:var(--ink)}
+  .hero{height:88svh}
+  .dots{display:none}
+  .card{grid-template-columns:1fr}
+  .card img{margin-bottom:16px}
+  .species ul{columns:1}
+  .dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:12px}
+  .wa-float{display:grid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.slide{transform:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.png" alt="" width="34" height="34"><b>Harmoni Veneer</b></a>
+    <nav class="nav" id="nav">
+      <a href="#veneer">Veneer</a><a href="#layanan">Layanan</a><a href="#tentang">Tentang kami</a><a href="#kontak">Kontak</a>
+      <a class="login" href="https://osan343.github.io/stok-rekon/#/login"><span>Login karyawan</span></a>
+    </nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 13h18M3 19h18"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Pembuka">
+  <div class="slide on" style="background-image:url(img/xl/hero-stack.jpg)"></div>
+  <div class="slide" style="background-image:url(img/xl/hero-burl.jpg)"></div>
+  <div class="slide" style="background-image:url(img/xl/hero-gudang.jpg)"></div>
+  <div class="wrap">
+    <h1>Veneer kayu untuk permukaan yang berkarakter.</h1>
+    <div class="hero-row">
+      <p>Lokal, impor, dan rekon. Dipilih lembar demi lembar di gudang kami di Jakarta sejak 1996.</p>
+      <div class="dots" id="dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="veneer">
+  <div class="wrap intro">
+    <h2>Lembar veneer pilihan, dari gudang langsung ke workshop Anda.</h2>
+    <div>
+      <p class="muted">Harmoni Veneer memasok veneer kayu untuk pengrajin furnitur, kontraktor interior, dan pabrik panel. Setiap bundel kami simpan rapi menurut jenis, motif, dan panjang, sehingga warna dan serat dalam satu pesanan tetap seragam.</p>
+      <a class="more" href="#galeri">Lihat contoh veneer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="bleed" style="background-image:url(img/xl/band-oak.jpg)" role="img" aria-label="Lembaran veneer White Oak"></div>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="pics"><img loading="lazy" src="img/walnut-292c.jpg" alt="Veneer rekon Walnut kembang"><img loading="lazy" src="img/marble-3420.jpg" alt="Veneer rekon motif Marble"></div>
+    <div>
+      <span class="label">Veneer rekon</span>
+      <h2>Motif yang sama dari lembar pertama sampai terakhir.</h2>
+      <p class="muted" style="margin-top:22px">Veneer rekon dibuat ulang dari kayu cepat tumbuh, sehingga warna dan seratnya seragam di seluruh bundel. Cocok untuk proyek besar seperti hotel, kantor, dan apartemen. Pilihannya mulai dari Walnut, Oak, Ebony, Santos Rosewood, sampai motif Marble dan Burl.</p>
+      <a class="more" href="https://osan343.github.io/stok-rekon/">Cek stok rekon hari ini <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="galeri" style="padding-bottom:clamp(72px,9vw,120px)">
+  <div class="wrap gal-head">
+    <div><span class="label">Galeri veneer</span><h2>Contoh dari gudang kami</h2></div>
+    <div class="gal-nav"><button id="prev" aria-label="Sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galeri contoh veneer"></div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="label">Veneer alami</span>
+    <h2>Spesies lokal dan impor</h2>
+    <div class="species">
+      <div><h3>Veneer lokal</h3><p class="muted" style="margin-top:10px">Dari hutan Indonesia, potongan lurus (quarter) dan kembang (crown).</p>
+        <ul><li>Jati</li><li>Mahoni</li><li>Sungkai</li><li>Mindi</li></ul></div>
+      <div><h3>Veneer impor</h3><p class="muted" style="margin-top:10px">Pilihan spesies dari Eropa, Amerika, dan Afrika. Masih banyak jenis lain yang tidak tercantum di sini.</p>
+        <ul><li>Walnut</li><li>Oak</li><li>Ash</li><li>Sapeli</li><li>Anigre</li><li>Zebrano</li><li>Sycamore</li><li>Eucalyptus</li><li>Larch</li><li>Maple</li><li>Mahogany</li><li>Rosewood</li></ul></div>
+    </div>
+    <p class="muted" style="margin-top:28px;font-size:.95rem">Stok veneer alami berubah setiap minggu. Tanyakan jenis, ukuran, dan jumlahnya lewat WhatsApp.</p>
+  </div>
+</section>
+
+<section class="band" id="layanan">
+  <div class="wrap">
+    <span class="label">Layanan workshop</span>
+    <h2>Dari lembaran veneer sampai panel jadi.</h2>
+    <div class="cards">
+      <article class="card"><img loading="lazy" src="img/xl/hero-gudang.jpg" alt="Lembaran veneer burl di workshop"><div><h3>Hot press laminating</h3><p>Veneer dipres ke MDF, plywood, atau panel milik Anda dengan mesin hot press. Hasilnya rata, rapat, dan siap difinishing.</p></div></article>
+      <article class="card"><img loading="lazy" src="img/santos-rosewood-806s.jpg" alt="Veneer Santos Rosewood"><div><h3>Marquetry</h3><p>Potongan veneer disusun menjadi pola, motif, atau logo untuk meja, pintu, dan panel dinding.</p></div></article>
+      <article class="card"><img loading="lazy" src="img/mappa-light-burl.jpg" alt="Veneer Mappa Burl"><div><h3>CNC &amp; laser cutting</h3><p>Potongan presisi untuk panel, pola marquetry, dan ukiran sesuai gambar kerja Anda.</p></div></article>
+    </div>
+    <div class="bahan"><h3>Bahan dasar</h3><p><b style="color:var(--ink)">MDF HMR</b> tebal 3, 6, 9, 12, 15, dan 18 mm ukuran 4×8 kaki, serta <b style="color:var(--ink)">plywood</b> berbagai ukuran dan ketebalan.</p></div>
+  </div>
+</section>
+
+<div class="bleed" style="background-image:url(img/xl/band-walnut.jpg)" role="img" aria-label="Lembaran veneer Walnut"></div>
+
+<section class="band" id="tentang">
+  <div class="wrap intro">
+    <div><span class="label">Tentang kami</span><h2>Bagian dari Harmoni Group, sejak 1996.</h2></div>
+    <div>
+      <p class="muted">Harmoni Veneer adalah nama dagang PT Bukit Damai Harmoni. Kami mengelola gudang veneer di Jakarta dan Tangerang serta workshop laminating sendiri, sehingga veneer dan jasa pres bisa dipesan di satu tempat.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot band" id="kontak" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <h2>Ceritakan proyek Anda.</h2>
+      <p class="lead">Kirim foto desain atau ukuran yang Anda butuhkan. Kami bantu pilihkan veneer dan hitung kebutuhannya.</p>
+      <a class="cta wa" href="#" data-wa="Halo Harmoni Veneer, saya ingin bertanya tentang veneer."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Chat WhatsApp</a>
+    </div>
+    <dl class="dl">
+      <dt>Alamat</dt><dd>Kavling DKI Blok 120 No. 1, Jl. Tekukur, Meruya, Jakarta Barat</dd>
+      <dt>WhatsApp</dt><dd><a class="wa" href="#" data-wa="Halo Harmoni Veneer, saya ingin bertanya.">0812 8207 8823</a></dd>
+      <dt>Email</dt><dd><a href="mailto:harmoni_veneer@yahoo.com">harmoni_veneer@yahoo.com</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/harmoniveneer/" target="_blank" rel="noopener">@harmoniveneer</a></dd>
+      <dt>Jam buka</dt><dd>Senin–Jumat, 08.30–16.30</dd>
+    </dl>
+    <iframe class="map" title="Peta lokasi Harmoni Veneer" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jl.+Tekukur+Kavling+DKI+Blok+120+Meruya+Jakarta+Barat&amp;output=embed"></iframe>
+  </div>
+  <div class="legal"><div class="wrap"><span>© <span id="yr">2026</span> PT Bukit Damai Harmoni</span><span><a href="https://osan343.github.io/stok-rekon/">Cek stok rekon</a> &nbsp; <a href="https://osan343.github.io/stok-rekon/#/login">Login karyawan</a></span></div></div>
+</footer>
+
+<a class="wa-float wa" href="#" data-wa="Halo Harmoni Veneer, saya ingin tanya stok veneer." aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
+
+<script>
+{
+  const WA = "6281282078823";
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+  const SW = [["walnut-3955s","Walnut lurus","3955S"],["santos-rosewood-806s","Santos Rosewood","806S"],["white-oak-700c","White Oak kembang","700C"],["jati-305q","Jati lurus","305Q"],
+    ["ebony-2872s","Ebony","2872S"],["amara-ebony-2088s","Amara Ebony","2088S"],["oak-silver","Oak Silver","Lurus"],["oak-washed-8s","Washed Oak","8S"],
+    ["marble-3420","Marble","3420"],["mappa-light-burl","Mappa Burl","Light"],["oak-sawtooth-a28c","Oak Sawtooth","A28C"],["walnut-292c","Walnut kembang","292C"]];
+  const gal = document.getElementById("gal");
+  gal.innerHTML = SW.map(([f, n, k]) => `<figure class="sw"><img loading="lazy" src="img/${f}.jpg" alt="Veneer rekon ${n} ${k}"><figcaption>${n}<span>${k}</span></figcaption></figure>`).join("");
+  const step = () => gal.querySelector(".sw").offsetWidth + 18;
+  document.getElementById("prev").addEventListener("click", () => gal.scrollBy({ left: -step(), behavior: "smooth" }));
+  document.getElementById("next").addEventListener("click", () => gal.scrollBy({ left: step(), behavior: "smooth" }));
+  gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") gal.scrollBy({ left: step() }); if (e.key === "ArrowLeft") gal.scrollBy({ left: -step() }); });
+
+  const slides = [...document.querySelectorAll(".slide")], dots = [...document.querySelectorAll("#dots button")];
+  let cur = 0, timer;
+  const go = (i) => { slides[cur].classList.remove("on"); dots[cur].classList.remove("on"); cur = (i + slides.length) % slides.length; slides[cur].classList.add("on"); dots[cur].classList.add("on"); };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => go(cur + 1), 6000); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { go(i); play(); }));
+  play();
+
+  const top = document.getElementById("top"), nav = document.getElementById("nav"), menu = document.getElementById("menu");
+  const onScroll = () => top.classList.toggle("solid", scrollY > innerHeight * 0.7);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); top.classList.toggle("open", o); menu.setAttribute("aria-expanded", o); });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); top.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
