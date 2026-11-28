@@ -158,7 +158,7 @@ footer a{color:#EDE4D9}
   <div class="wrap intro">
     <h1>Katalog veneer</h1>
     <div>
-      <p>Lembaran kayu tipis yang memperlihatkan karakter asli setiap pohon. Katalog ini terbagi dua: veneer rekon dari stok gudang kami, dan natural veneer dari kayu asli.</p>
+      <p>Lembaran kayu tipis yang memperlihatkan karakter asli setiap pohon. Katalog ini terbagi dua: natural veneer dari kayu asli, dan veneer rekon dari stok gudang kami.</p>
       <p>Urutkan menurut nama atau warna, dan pakai filter untuk mempersempit pilihan. Ketuk salah satu untuk melihat lebih dekat.</p>
     </div>
   </div>
@@ -167,7 +167,7 @@ footer a{color:#EDE4D9}
     <div class="wrap">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Cari nama atau kode" autocomplete="off" aria-label="Cari veneer"></label>
-      <div class="tabs" id="tabs" role="group" aria-label="Kategori"><button data-t="">Semua</button><button data-t="Rekon">Veneer Rekon</button><button data-t="Natural">Natural Veneer</button></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Kategori"><button data-t="">Semua</button><button data-t="Natural">Natural Veneer</button><button data-t="Rekon">Veneer Rekon</button></div>
       <label class="sort"><span>Urutkan</span><select id="sort"><option value="nama">Nama, A–Z</option><option value="warna">Warna, muda ke tua</option></select></label>
       <button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="panel">Filter <b id="nf" hidden>0</b></button>
       <button class="reset" id="reset" hidden>Hapus filter</button>
@@ -239,8 +239,8 @@ footer a{color:#EDE4D9}
   const LUM = {"s240_mahagoni_pyr-1":37.1,"d770_macore_riegel":26.6,"s270_vavona_maser":29.0,"s310_nussbaum_maser":21.0,"s000_quilted_maple":75.3,"d680_red_gum":43.4,"m500_spitzahorn":58.2,"m350_buche":64.1,"m420_anegre-riegel":64.5,"m430_anegre":62.5,"d740_macore":33.0,"h140_esche":78.9,"d620_zeder":41.6,"h250_eukalyptus_riegel":70.2,"h240_eukalyptus":69.2,"d630_sapeli":33.2,"m440_movingui":58.8,"d640_zebrano":47.6,"h080_hard_maple":79.6,"h050_riegelahorn":83.8,"s250_ruester_maser":37.2,"s285_tigerwood_etimoe-2":25.9,"m320_euro_eiche":65.7,"m450_kirsche":55.8,"d720_bubinga":32.6,"h040_ahorn":83.3,"s120_olivesche_maser":64.1,"m330_ami_eiche":65.6,"d710_santos_-palisander":30.3,"m460_laerche":57.1,"s280_khaya_pyramide":25.6,"d890_ziricote-1":15.4,"s020_vogelaugenahorn":79.5,"d704_etimoe":34.2,"d900_wenge-1":7.5,"m360_roteiche":58.4,"s170_eiche_maser":54.9,"h260_libanonzeder":72.7,"s040_mapa_maser":73.7,"walnut-324s":52.4,"white-oak-026s":60.1,"walnut-293n":75.9,"white-oak-a28s":87.0,"santos-rosewood-806c":61.5,"marble-3420":63.6,"oak-silver":84.7,"bamboo-net":61.9,"santos-rosewood-806s":69.5,"oak-burl":73.7,"walnut-292c":37.1,"white-oak-06n":83.3,"oak-sawtooth-a28c":56.9,"white-ash-5593c":79.2,"white-oak-026c":71.3,"amara-ebony-2088s":58.7,"mappa-light-burl":58.7,"white-oak-700c":66.4,"white-oak-700s":56.3,"dragon":52.0,"walnut-5s":64.9,"oak-washed-8s":57.1,"walnut-5c":50.6,"walnut-3955s":57.1,"red-walnut":69.6,"oak-silver-sawtooth":58.5,"jati-018c":78.6,"jati-305q":53.8,"ebony-2872s":42.8,"oak-silver-tipis":82.2,"jati-018s":72.7};
   const lum = (it) => (it.f && LUM[it.f] != null) ? LUM[it.f] : ({ terang: 75, sedang: 55, gelap: 35 })[it.w];
   const GROUPS = {
-    "Rekon": ["Veneer Rekon", "Foto asli dari stok di gudang kami. Warna dan serat seragam di seluruh bundel."],
-    "Natural": ["Natural Veneer", "Kayu asli dengan serat alami, dari yang klasik sampai burl dan crotch yang langka. Spesies lain bisa dipesan, tanyakan lewat WhatsApp."]
+    "Natural": ["Natural Veneer", "Kayu asli dengan serat alami, dari yang klasik sampai burl dan crotch yang langka. Spesies lain bisa dipesan, tanyakan lewat WhatsApp."],
+    "Rekon": ["Veneer Rekon", "Foto asli dari stok di gudang kami. Warna dan serat seragam di seluruh bundel."]
   };
   const PARTNER = `<div class="partner"><img src="img/fritz-kohl.svg" alt="Fritz Kohl" width="56" height="56"><span>Bekerja sama dengan <b>Fritz Kohl</b>, Jerman.<br>Distributor untuk Indonesia.</span></div>`;
   const OPTS = { g: Object.keys(GROUPS), o: ["Eropa", "Amerika", "Afrika", "Asia", "Australia", "Indonesia"], w: ["terang", "sedang", "gelap"], s: ["polos", "berkarakter"] };
