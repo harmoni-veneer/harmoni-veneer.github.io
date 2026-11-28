@@ -6,9 +6,15 @@
 - Konfirmasi rencana sebelum pekerjaan besar. Fred meninjau semua teks website sebelum tayang.
 
 ## Status
-- Cabang ini (`website-draft` di repo `osan343/stok-rekon`) berisi draf website perusahaan. **Belum tayang**; harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
-- Rencana tayang: repo/hosting GitHub Pages tersendiri, lalu transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
+- Repo ini: `osan343/osan343.github.io` (cabang `master`), **privat**, jadi GitHub Pages belum aktif dan website **belum tayang**. harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
+- Dipindah dari cabang `website-draft` di repo `osan343/stok-rekon` pada 28/11/2026 (riwayat commit ikut). Website pribadi lama (2017) yang dulu ada di repo ini sudah dihapus atas permintaan Fred.
+- Rencana tayang: ubah repo jadi Public, nyalakan Pages, pasang domain harmoniveneer.com; transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
 - Pratinjau terakhir: artifact Claude https://claude.ai/artifact/Q1BUBKSE8fX8Aoxvqkg4Lc
+
+## Hubungan dengan super app
+- Repo ini = situs utama (user site). Setelah domain dipasang, repo lain ikut tampil di bawah domain yang sama: `stok-rekon` di harmoniveneer.com/stok-rekon, nanti Track Order di harmoniveneer.com/order.
+- Satu alamat (origin) + satu project Supabase = cukup login sekali untuk semua aplikasi. Jangan pindahkan aplikasi ke subdomain (mis. app.harmoniveneer.com) karena login tidak bisa dibagi.
+- Jangan buat folder `stok-rekon/` atau `order/` di repo ini: akan bentrok dengan repo aplikasinya.
 
 ## File
 - `index.html`: halaman utama (gaya terinspirasi fritz-kohl.de: putih, lapang, foto kayu selebar layar). CSS & JS di dalam file.
@@ -29,4 +35,4 @@
 - Ganti foto Fritz Kohl dengan versi hi-res yang akan dikirim Fred (nama file = nama spesies). Simpan lebar ±1200 px, kualitas ±80, rasio tetap 994:400.
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
-- Pasang website: buat repo GitHub Pages baru (mis. `osan343.github.io` supaya aplikasi bisa diakses di harmoniveneer.com/stok-rekon), lalu pandu transfer domain.
+- Pasang website: ubah repo jadi Public, Settings → Pages (cabang `master`, folder root), isi Custom domain harmoniveneer.com, lalu pandu transfer domain.
