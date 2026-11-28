@@ -1,0 +1,32 @@
+# Website harmoniveneer.com: catatan untuk Claude Code
+
+## Tentang pemilik
+- Pemilik: Fred (owner Harmoni Veneer / PT Bukit Damai Harmoni), **tidak bisa coding**.
+- Jawab dalam **bahasa Indonesia** sederhana, satu langkah per waktu, sebutkan persis apa yang diklik.
+- Konfirmasi rencana sebelum pekerjaan besar. Fred meninjau semua teks website sebelum tayang.
+
+## Status
+- Cabang ini (`website-draft` di repo `osan343/stok-rekon`) berisi draf website perusahaan. **Belum tayang**; harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
+- Rencana tayang: repo/hosting GitHub Pages tersendiri, lalu transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
+- Pratinjau terakhir: artifact Claude https://claude.ai/artifact/Q1BUBKSE8fX8Aoxvqkg4Lc
+
+## File
+- `index.html`: halaman utama (gaya terinspirasi fritz-kohl.de: putih, lapang, foto kayu selebar layar). CSS & JS di dalam file.
+- `katalog.html`: katalog veneer. Data ada di dalam `<script>`: array `REKON` (31 foto stok sendiri), `FK` (39 spesies Fritz Kohl yang dijual), `LOKAL` (Jati, Mahoni, Sungkai, Mindi, foto menyusul), `LUM` (kecerahan foto untuk urutan warna).
+- `img/katalog/`: foto rekon (sudah diperbaiki), `img/fk/`: foto Fritz Kohl, `img/xl/`: foto besar beranda, `img/fritz-kohl.svg`: logo Fritz Kohl.
+- `tools/enhance.py`: perbaikan foto ringan (OpenCV): `python3 tools/enhance.py masuk.jpg keluar.jpg 1 900` (1 = ratakan cahaya, 900 = sisi terpanjang).
+- `fonts/montserrat.woff`, `logo.png`.
+
+## Keputusan yang sudah final
+- Huruf Montserrat; putih, tinta walnut #231C17, aksen merah logo #A8222F, footer walnut gelap.
+- Tidak menyebut FSC. Alamat hanya Kavling (Kavling DKI Blok 120 No. 1, Jl. Tekukur, Meruya, Jakarta Barat). Gudang disebut "Jakarta dan Tangerang" (Jatake tidak disebut).
+- Kontak: hanya WhatsApp 6281282078823, email harmoni_veneer@yahoo.com, Instagram @harmoniveneer, jam Senin–Jumat 08.30–16.30.
+- Harmoni Veneer adalah distributor Fritz Kohl untuk Indonesia; logo, foto, dan data spesies Fritz Kohl boleh dipakai. Tulisan kerja sama + logo hanya di bagian **Natural Veneer** katalog dan bagian "Mitra kami" di beranda. Veneer teknis Fritz Kohl tidak dicantumkan.
+- Katalog: dua kategori, **Natural Veneer** tampil lebih dulu, lalu **Veneer Rekon**. Urutkan: nama A–Z atau warna muda ke tua. Filter: asal, warna, karakter serat. Tautan `katalog.html#natural-<kata>` membuka tab + pencarian.
+- Spesies Fritz Kohl yang dijual dicentang Fred di Sheet https://claude.ai/artifact/L5YUKkHTHqkJxFzLnTThr1 (39 spesies).
+
+## Berikutnya
+- Ganti foto Fritz Kohl dengan versi hi-res yang akan dikirim Fred (nama file = nama spesies). Simpan lebar ±1200 px, kualitas ±80, rasio tetap 994:400.
+- Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
+- Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
+- Pasang website: buat repo GitHub Pages baru (mis. `osan343.github.io` supaya aplikasi bisa diakses di harmoniveneer.com/stok-rekon), lalu pandu transfer domain.
