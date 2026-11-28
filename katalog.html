@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog veneer</title>
+<meta name="description" content="Katalog veneer rekon dan veneer alami Harmoni Veneer: Walnut, Oak, Jati, Ebony, Santos Rosewood, Burl, dan motif lainnya.">
+<link rel="icon" href="logo.png">
+<style>
+/*
+  VOICE   katalog pemasok kayu: tenang, rapi, foto yang bicara
+  IDEA    dinding contoh veneer di showroom, setiap lembar bisa diambil dan dilihat dekat
+  PICTURE grid foto lembaran asli 3:4, dibuka besar di jendela detail
+  COLOUR  putih, tinta walnut, merah logo hanya untuk pilihan aktif dan tautan
+  TYPE    Montserrat, sama dengan halaman utama
+*/
+@font-face{font-family:"Montserrat";font-weight:100 900;src:url(fonts/montserrat.woff) format("woff");font-display:swap}
+:root{--bg:#fff;--ink:#231C17;--muted:#6F655C;--line:#E7E1DA;--soft:#F5F2EE;--red:#A8222F;--walnut:#2A211B;--f:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.muted{color:var(--muted)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:6px}
+.brand b{font-weight:600;font-size:1.05rem}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a{text-decoration:none;font-size:.94rem;font-weight:500}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.top nav .login{border:1px solid var(--ink);border-radius:999px;padding:8px 18px}
+.top nav .login:hover{text-decoration:none;background:var(--soft)}
+
+.intro{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(28px,4vw,48px);display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,96px);align-items:end}
+.intro h1{font-size:clamp(2.4rem,5.4vw,4.2rem);letter-spacing:-.035em}
+.intro p{margin:0 0 12px;color:var(--muted);font-size:1.05rem;font-weight:300}
+
+/* filter */
+.bar{position:sticky;top:72px;z-index:20;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.search{position:relative;flex:1 1 220px;max-width:320px}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px 0 42px;font:400 16px var(--f);color:var(--ink);background:#fff}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.fbtn{height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;font:500 .92rem var(--f);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.fbtn[aria-expanded=true]{border-color:var(--ink)}
+.fbtn b{background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:.75rem;display:inline-grid;place-items:center;padding:0 6px}
+.count{margin-left:auto;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.reset{border:0;background:none;color:var(--red);font:600 .9rem var(--f);cursor:pointer;padding:8px 4px}
+.panel{display:none;border-top:1px solid var(--line);background:#fff}
+.panel.open{display:block}
+.panel .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:22px;padding-bottom:26px}
+.grp h3{font-size:.9rem;font-weight:600;margin-bottom:10px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font:400 .9rem var(--f);color:var(--ink);cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.12)}
+
+/* grid */
+.sec{padding:clamp(32px,5vw,56px) 0 0}
+.sec h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:6px}
+.sec .sub{margin:0 0 26px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:30px 20px}
+.tile{all:unset;cursor:pointer;display:block}
+.tile .ph{aspect-ratio:3/4;overflow:hidden;background:var(--soft);position:relative}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.tile .nm{display:block;margin-top:12px;font-weight:600;font-size:1rem;line-height:1.3}
+.tile .meta{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.ph.type{display:flex;align-items:flex-end;padding:18px;background:linear-gradient(160deg,#EFE8DF,#E2D7CA)}
+.ph.type span{font-size:1.6rem;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:#5B4C40}
+.ph.type small{position:absolute;top:14px;left:18px;font-size:.78rem;color:#8A7B6D}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.ask{margin:clamp(56px,8vw,96px) 0 0;background:var(--soft);padding:clamp(28px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ask h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.ask p{margin:6px 0 0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 24px;font:600 .95rem var(--f);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;min-height:46px}
+.btn.dark{background:var(--walnut);border-color:var(--walnut);color:#fff}
+.btn.dark:hover{background:#000}
+.btn svg{width:18px;height:18px}
+
+/* detail */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(24,18,14,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.box{background:#fff;width:min(980px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.15fr 1fr;position:relative}
+.box .big{background:var(--soft);min-height:420px}
+.box .big img{width:100%;height:100%;object-fit:cover}
+.box .info{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column}
+.box h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:8px}
+.box dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:22px 0 26px;padding-top:20px;border-top:1px solid var(--line)}
+.box dt{color:var(--muted);font-size:.9rem}
+.box dd{margin:0}
+.box .acts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.box .acts .btn{justify-content:center}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;font-size:1.3rem;line-height:1}
+.nav2{display:flex;justify-content:space-between;margin-top:18px}
+.nav2 button{border:0;background:none;font:500 .9rem var(--f);color:var(--muted);cursor:pointer;padding:8px 0;min-height:44px}
+.nav2 button:hover{color:var(--ink)}
+
+footer{margin-top:clamp(56px,8vw,96px);background:var(--walnut);color:#C9BBAC;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:34px}
+footer a{color:#EDE4D9}
+
+@media (max-width:900px){.intro{grid-template-columns:1fr}.panel .wrap{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .top .wrap{height:64px;gap:14px}.bar{top:64px}
+  .top nav a:not(.login){display:none}
+  .top nav .login{padding:7px 14px;font-size:.85rem}
+  .search{max-width:none;flex-basis:100%}
+  .count{margin-left:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .tile .nm{font-size:.93rem}
+  .ph.type span{font-size:1.25rem}
+  .box{grid-template-columns:1fr}.box .big{min-height:0;aspect-ratio:4/3}
+  .box dl{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="34" height="34"><b>Harmoni Veneer</b></a>
+    <nav>
+      <a href="index.html">Beranda</a><a href="katalog.html" aria-current="page">Katalog</a><a href="index.html#layanan">Layanan</a><a href="index.html#kontak">Kontak</a>
+      <a class="login" href="https://osan343.github.io/stok-rekon/#/login">Login karyawan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1>Katalog veneer</h1>
+    <div>
+      <p>Lembaran kayu tipis yang memperlihatkan karakter asli setiap pohon. Di sini Anda bisa melihat veneer rekon dari foto stok kami sendiri, serta jenis veneer alami lokal dan impor yang kami jual.</p>
+      <p>Pilih jenis, motif, atau warna untuk mempersempit pilihan. Ketuk salah satu untuk melihat lebih dekat.</p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cari nama atau kode" autocomplete="off" aria-label="Cari veneer"></label>
+      <button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="panel">Filter <b id="nf" hidden>0</b></button>
+      <button class="reset" id="reset" hidden>Hapus filter</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="panel" id="panel">
+      <div class="wrap">
+        <div class="grp"><h3>Jenis</h3><div class="chips" data-k="g"></div></div>
+        <div class="grp"><h3>Motif</h3><div class="chips" data-k="m"></div></div>
+        <div class="grp"><h3>Warna</h3><div class="chips" data-k="w"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="out"></div>
+
+  <div class="wrap">
+    <div class="ask">
+      <div><h2>Tidak menemukan yang dicari?</h2><p>Stok kami lebih banyak dari yang tampil di sini. Kirim nama, foto, atau contoh motifnya.</p></div>
+      <a class="btn dark wa" href="#" data-wa="Halo Harmoni Veneer, saya mencari veneer berikut:"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Tanya via WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="box">
+    <button class="x" id="dClose" aria-label="Tutup">✕</button>
+    <div class="big" id="dImg"></div>
+    <div class="info">
+      <span class="muted" id="dGroup"></span>
+      <h2 id="dName"></h2>
+      <dl id="dList"></dl>
+      <div class="acts" id="dActs"></div>
+      <div class="nav2"><button id="dPrev">← Sebelumnya</button><button id="dNext">Berikutnya →</button></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> PT Bukit Damai Harmoni</span><span><a href="index.html">Beranda</a> &nbsp; <a href="https://osan343.github.io/stok-rekon/">Cek stok rekon</a></span></div></footer>
+
+<script>
+{
+  const WA = "6281282078823", STOK = "https://osan343.github.io/stok-rekon/";
+  // [file foto, nama, motif, kode, warna]
+  const REKON = [
+    ["walnut-3955s","Walnut","Lurus","3955S","gelap"],["walnut-324s","Walnut","Lurus","324S","gelap"],["walnut-5s","Walnut","Lurus","5S","sedang"],
+    ["walnut-292c","Walnut","Kembang","292C","gelap"],["walnut-5c","Walnut","Kembang","5C","gelap"],["walnut-293n","Walnut","Semi","293N","sedang"],["red-walnut","Red Walnut","Lurus","","gelap"],
+    ["white-oak-026s","White Oak","Lurus","026S","terang"],["white-oak-700s","White Oak","Lurus","700S","terang"],["white-oak-026c","White Oak","Kembang","026C","terang"],
+    ["white-oak-700c","White Oak","Kembang","700C","terang"],["white-oak-a28s","White Oak","Kembang","A28S","terang"],["white-oak-06n","White Oak","Semi","06N","terang"],
+    ["jati-018s","Jati","Lurus","018S","sedang"],["jati-305q","Jati","Lurus","305Q","sedang"],["jati-018c","Jati","Kembang","018C","sedang"],
+    ["white-ash-5593c","White Ash","Kembang","5593C","terang"],["oak-washed-8s","Washed Oak","Lurus","8S","sedang"],
+    ["oak-silver","Oak Silver","Lurus","","terang"],["oak-silver-tipis","Oak Silver Tipis","Lurus","","terang"],
+    ["oak-sawtooth-a28c","Oak Sawtooth","Motif","A28C","sedang"],["oak-silver-sawtooth","Oak Silver Sawtooth","Motif","","sedang"],
+    ["santos-rosewood-806s","Santos Rosewood","Lurus","806S","gelap"],["santos-rosewood-806c","Santos Rosewood","Kembang","806C","gelap"],
+    ["amara-ebony-2088s","Amara Ebony","Lurus","2088S","gelap"],["ebony-2872s","Ebony","Lurus","2872S","gelap"],
+    ["oak-burl","Oak Burl","Burl","","terang"],["mappa-light-burl","Mappa Burl Light","Burl","","sedang"],
+    ["marble-3420","Marble Grey Brown","Motif","3420","sedang"],["dragon","Dragon","Motif","","sedang"],["bamboo-net","Bamboo Net","Motif","","sedang"]
+  ];
+  // Veneer alami: [nama, asal, warna]. Foto menyusul.
+  const LOKAL = [["Jati","Indonesia","sedang"],["Mahoni","Indonesia","gelap"],["Sungkai","Indonesia","terang"],["Mindi","Indonesia","sedang"]];
+  const IMPOR = [["Walnut","Amerika","gelap"],["Oak","Eropa & Amerika","terang"],["Ash","Eropa & Amerika","terang"],["Sapeli","Afrika","gelap"],["Anigre","Afrika","terang"],
+    ["Zebrano","Afrika","sedang"],["Sycamore","Eropa","terang"],["Eucalyptus","Australia","sedang"],["Larch","Eropa","sedang"],["Maple","Amerika","terang"],["Mahogany","Amerika","gelap"],["Rosewood","Amerika Selatan","gelap"]];
+
+  const items = [
+    ...REKON.map(([f, n, m, k, w]) => ({ g: "Rekon", f, n, m, k, w })),
+    ...LOKAL.map(([n, o, w]) => ({ g: "Alami lokal", n, o, w, m: "Alami" })),
+    ...IMPOR.map(([n, o, w]) => ({ g: "Alami impor", n, o, w, m: "Alami" }))
+  ];
+  const GROUPS = { "Rekon": ["Veneer rekon", "Foto asli dari stok di gudang kami. Warna dan serat seragam di seluruh bundel."],
+    "Alami lokal": ["Veneer alami lokal", "Kayu dari hutan Indonesia, potongan lurus dan kembang. Foto menyusul."],
+    "Alami impor": ["Veneer alami impor", "Spesies dari luar negeri. Masih banyak jenis lain yang tidak tercantum di sini."] };
+  const OPTS = { g: Object.keys(GROUPS), m: ["Lurus", "Kembang", "Semi", "Burl", "Motif"], w: ["terang", "sedang", "gelap"] };
+  const DOT = { terang: "#E3D3BC", sedang: "#B0875C", gelap: "#5A3E2B" };
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const title = (it) => it.g === "Rekon" && !/Burl|Marble|Dragon|Bamboo|Sawtooth|Silver|Washed|Red/.test(it.n) ? `${it.n} ${it.m.toLowerCase()}` : it.n;
+  const wa = (t) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+
+  let f = { g: new Set(), m: new Set(), w: new Set() };
+  try { const s = JSON.parse(sessionStorage.getItem("katalogF") || "null"); if (s) f = { g: new Set(s.g), m: new Set(s.m), w: new Set(s.w) }; } catch {}
+  let shown = [];
+
+  document.querySelectorAll(".chips").forEach((box) => {
+    const k = box.dataset.k;
+    box.innerHTML = OPTS[k].map((v) => `<button class="chip" data-v="${v}" aria-pressed="${f[k].has(v)}">${k === "w" ? `<span class="dot" style="background:${DOT[v]}"></span>` : ""}${k === "g" ? cap(GROUPS[v][0].replace("Veneer ", "")) : cap(v)}</button>`).join("");
+    box.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; const v = b.dataset.v; f[k].has(v) ? f[k].delete(v) : f[k].add(v); b.setAttribute("aria-pressed", f[k].has(v)); render(); });
+  });
+
+  const out = document.getElementById("out"), q = document.getElementById("q");
+  function render() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    shown = items.filter((it) => (!f.g.size || f.g.has(it.g)) && (!f.m.size || f.m.has(it.m)) && (!f.w.size || f.w.has(it.w))
+      && words.every((w) => `${it.n} ${it.k || ""} ${it.m} ${it.g} ${it.o || ""}`.toLowerCase().includes(w)));
+    const n = f.g.size + f.m.size + f.w.size, nf = document.getElementById("nf");
+    nf.hidden = !n; nf.textContent = n;
+    document.getElementById("reset").hidden = !n && !q.value;
+    document.getElementById("count").textContent = `${shown.length} jenis`;
+    try { sessionStorage.setItem("katalogF", JSON.stringify({ g: [...f.g], m: [...f.m], w: [...f.w] })); } catch {}
+    if (!shown.length) { out.innerHTML = `<div class="empty">Tidak ada veneer yang cocok. Coba hapus beberapa filter, atau tanyakan langsung lewat WhatsApp.</div>`; return; }
+    out.innerHTML = OPTS.g.map((g) => {
+      const list = shown.filter((it) => it.g === g); if (!list.length) return "";
+      return `<section class="sec"><h2>${GROUPS[g][0]}</h2><p class="sub">${GROUPS[g][1]}</p><div class="grid">${list.map((it) => {
+        const i = shown.indexOf(it);
+        const ph = it.f ? `<div class="ph"><img loading="lazy" src="img/katalog/${it.f}.jpg" alt="Veneer ${esc(title(it))}"></div>`
+                        : `<div class="ph type"><small>Foto menyusul</small><span>${esc(it.n)}</span></div>`;
+        const meta = it.f ? [it.k, it.m !== "Motif" ? null : "motif", cap(it.w)].filter(Boolean).join(", ") : `${esc(it.o)}, ${it.w}`;
+        return `<button class="tile" data-i="${i}">${ph}<span class="nm">${esc(title(it))}</span><span class="meta">${esc(meta)}</span></button>`;
+      }).join("")}</div></section>`;
+    }).join("");
+  }
+  q.addEventListener("input", render);
+  document.getElementById("reset").addEventListener("click", () => { f = { g: new Set(), m: new Set(), w: new Set() }; q.value = ""; document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); render(); });
+  const fbtn = document.getElementById("fbtn"), panel = document.getElementById("panel");
+  fbtn.addEventListener("click", () => { const o = panel.classList.toggle("open"); fbtn.setAttribute("aria-expanded", o); });
+
+  // detail
+  const dlg = document.getElementById("dlg"); let cur = -1, opener = null;
+  function open(i) {
+    cur = (i + shown.length) % shown.length; const it = shown[cur];
+    document.getElementById("dImg").innerHTML = it.f ? `<img src="img/katalog/${it.f}.jpg" alt="Veneer ${esc(title(it))}">` : `<div class="ph type" style="height:100%;min-height:260px"><small>Foto menyusul</small><span>${esc(it.n)}</span></div>`;
+    document.getElementById("dGroup").textContent = GROUPS[it.g][0];
+    document.getElementById("dName").textContent = title(it);
+    const rows = it.f ? [["Kode", it.k || "Tanyakan"], ["Motif", it.m], ["Warna", cap(it.w)], ["Jenis", "Veneer rekon"]] : [["Asal", it.o], ["Warna", cap(it.w)], ["Potongan", "Lurus dan kembang, tergantung stok"]];
+    document.getElementById("dList").innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+    const msg = `Halo Harmoni Veneer, saya tertarik dengan veneer ${title(it)}${it.k ? " (" + it.k + ")" : ""}. Apakah stoknya tersedia?`;
+    document.getElementById("dActs").innerHTML = `<a class="btn dark" href="${wa(msg)}" target="_blank" rel="noopener">Tanya stok via WhatsApp</a>` + (it.f ? `<a class="btn" href="${STOK}">Lihat jumlah stok rekon</a>` : "");
+    if (!dlg.classList.contains("open")) { opener = document.activeElement; dlg.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("dClose").focus(); }
+  }
+  function close() { dlg.classList.remove("open"); document.body.style.overflow = ""; opener?.focus(); }
+  out.addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
+  document.getElementById("dClose").addEventListener("click", close);
+  document.getElementById("dPrev").addEventListener("click", () => open(cur - 1));
+  document.getElementById("dNext").addEventListener("click", () => open(cur + 1));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  addEventListener("keydown", (e) => { if (!dlg.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") open(cur + 1); if (e.key === "ArrowLeft") open(cur - 1); });
+
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  if (f.g.size + f.m.size + f.w.size) { panel.classList.add("open"); fbtn.setAttribute("aria-expanded", "true"); }
+  render();
+}
+</script>
+</body>
+</html>
