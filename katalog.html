@@ -259,6 +259,16 @@ footer a{color:#EDE4D9}
   const paintTabs = () => tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === tab));
   tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; paintTabs(); render(); });
   sortSel.value = sort; sortSel.addEventListener("change", () => { sort = sortSel.value; render(); });
+  // tautan dari halaman utama: #natural, #rekon, atau #natural-walnut (kategori + kata cari)
+  const fromHash = () => {
+    const m = location.hash.match(/^#(natural|rekon)(?:-(.+))?$/i); if (!m) return false;
+    tab = m[1].toLowerCase() === "natural" ? "Natural" : "Rekon";
+    q.value = m[2] ? decodeURIComponent(m[2]).replace(/-/g, " ") : "";
+    return true;
+  };
+  const q0 = document.getElementById("q");
+  var q = q0; fromHash();
+  addEventListener("hashchange", () => { if (fromHash()) { paintTabs(); render(); } });
   paintTabs();
   let shown = [];
 
@@ -268,7 +278,7 @@ footer a{color:#EDE4D9}
     box.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; const v = b.dataset.v; f[k].has(v) ? f[k].delete(v) : f[k].add(v); b.setAttribute("aria-pressed", f[k].has(v)); render(); });
   });
 
-  const out = document.getElementById("out"), q = document.getElementById("q");
+  const out = document.getElementById("out");
   function render() {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     const cmp = sort === "warna" ? (a, b) => lum(b) - lum(a) || a.n.localeCompare(b.n) : (a, b) => title(a).localeCompare(title(b)) || (a.k || "").localeCompare(b.k || "");

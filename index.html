@@ -100,6 +100,10 @@ p{margin:0 0 18px}
 .species{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:40px}
 .species ul{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:24px}
 .species li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.species li a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;min-height:24px}
+.species li a::after{content:"\2192";color:var(--muted);transition:transform .2s}
+.species li a:hover{color:var(--red)}
+.species li a:hover::after{color:var(--red);transform:translateX(4px)}
 
 /* kontak & footer */
 .foot{background:var(--walnut);color:#EDE4D9}
@@ -209,14 +213,15 @@ p{margin:0 0 18px}
 <section class="band" style="padding-bottom:0">
   <div class="wrap">
     <span class="label">Veneer alami</span>
-    <h2>Spesies lokal dan impor</h2>
+    <h2><a href="katalog.html#natural" style="text-decoration:none">Spesies lokal dan impor</a></h2>
     <div class="species">
       <div><h3>Veneer lokal</h3><p class="muted" style="margin-top:10px">Dari hutan Indonesia, potongan lurus (quarter) dan kembang (crown).</p>
-        <ul><li>Jati</li><li>Mahoni</li><li>Sungkai</li><li>Mindi</li></ul></div>
+        <ul><li><a href="katalog.html#natural-jati">Jati</a></li><li><a href="katalog.html#natural-mahoni">Mahoni</a></li><li><a href="katalog.html#natural-sungkai">Sungkai</a></li><li><a href="katalog.html#natural-mindi">Mindi</a></li></ul></div>
       <div><h3>Veneer impor</h3><p class="muted" style="margin-top:10px">Pilihan spesies dari Eropa, Amerika, dan Afrika. Masih banyak jenis lain yang tidak tercantum di sini.</p>
-        <ul><li>Walnut</li><li>Oak</li><li>Ash</li><li>Sapeli</li><li>Anigre</li><li>Zebrano</li><li>Sycamore</li><li>Eucalyptus</li><li>Larch</li><li>Maple</li><li>Mahogany</li><li>Rosewood</li></ul></div>
+        <ul><li><a href="katalog.html#natural-walnut">Walnut</a></li><li><a href="katalog.html#natural-oak">Oak</a></li><li><a href="katalog.html#natural-ash">Ash</a></li><li><a href="katalog.html#natural-sapele">Sapele</a></li><li><a href="katalog.html#natural-anegre">Anegre</a></li><li><a href="katalog.html#natural-zebrawood">Zebrawood</a></li><li><a href="katalog.html#natural-sycamore">Sycamore</a></li><li><a href="katalog.html#natural-eucalyptus">Eucalyptus</a></li><li><a href="katalog.html#natural-larch">Larch</a></li><li><a href="katalog.html#natural-maple">Maple</a></li><li><a href="katalog.html#natural-mahogany">Mahogany</a></li><li><a href="katalog.html#natural-rosewood">Rosewood</a></li></ul></div>
     </div>
     <p class="muted" style="margin-top:28px;font-size:.95rem">Stok veneer alami berubah setiap minggu. Tanyakan jenis, ukuran, dan jumlahnya lewat WhatsApp.</p>
+    <a class="more" href="katalog.html#natural">Lihat semua natural veneer di katalog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
