@@ -37,5 +37,5 @@
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
 - Fred ingin kartu layanan **Hot press** (mungkin), **CNC & laser cutting** diganti **video yang otomatis main saat pengunjung scroll ke bagian itu** (IntersectionObserver, `muted playsinline loop`, poster foto). Tunggu video dari Fred; ingatkan dia.
-- Galeri beranda (29 Nov 2026): natural (foto FK) dan rekon berselang-seling, geser otomatis tiap 3,5 detik, berhenti saat disentuh/kursor di atasnya. Peta: `q=Harmoni Veneer, Meruya, Jakarta Barat` (perlu dicek Fred; kalau meleset, minta link Sematkan peta dari Google Maps).
+- Galeri beranda (29 Nov 2026): natural (foto FK) dan rekon berselang-seling, geser otomatis tiap 3,5 detik, berhenti saat disentuh/kursor di atasnya. Peta masih memakai alamat jalan; link Fred maps.app.goo.gl/BAmd9gbnntv9d3FD6 tidak bisa dibuka dari container, tunggu URL panjang/koordinat.
 - Setelah DNS aktif: centang Enforce HTTPS di Settings → Pages; cek www dan /stok-rekon. Lalu pandu transfer domain dari Wix ke Cloudflare (paling lambat Feb 2027).
