@@ -32,7 +32,7 @@
 - Spesies Fritz Kohl yang dijual dicentang Fred di Sheet https://claude.ai/artifact/L5YUKkHTHqkJxFzLnTThr1 (39 spesies; American Mahogany Crotch dan Red Gum dihapus dari katalog 29 Nov 2026 atas permintaan Fred, jadi 37).
 
 ## Berikutnya
-- Foto hi-res Fritz Kohl (29 Nov 2026): asli di `img/hires/` (36 spesies + 9 foto suasana/close-up: fritzkohl*, walnut-log, walnut-bundle, *-closeup, figured-maple, smoke-eucalyptus-figured, belum dipakai). Versi web tegak 800 px di `img/fk/fk-<nama>.jpg`; di katalog tampil sebagai pita lebar, saat kursor di atasnya muncul foto tegak utuh (`.pop`, kolom ke-7 `FK` = 1). Belum ada hi-res: European Cherry (Fred sedang mencari; sementara masih foto pita lama `m450_kirsche`).
+- Foto hi-res Fritz Kohl (29 Nov 2026): asli di `img/hires/` (37 spesies + 9 foto suasana/close-up: fritzkohl*, walnut-log, walnut-bundle, *-closeup, figured-maple, smoke-eucalyptus-figured, belum dipakai). Versi web tegak 800 px di `img/fk/fk-<nama>.jpg`; di katalog tampil sebagai pita lebar, saat kursor di atasnya muncul foto tegak utuh (`.pop`, kolom ke-7 `FK` = 1). Semua 37 spesies sudah memakai foto hi-res (European Cherry menyusul 29 Nov 2026).
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
 - Pasang website: ubah repo jadi Public, Settings → Pages (cabang `master`, folder root), isi Custom domain harmoniveneer.com, lalu pandu transfer domain.
