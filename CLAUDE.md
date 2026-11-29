@@ -6,7 +6,7 @@
 - Konfirmasi rencana sebelum pekerjaan besar. Fred meninjau semua teks website sebelum tayang.
 
 ## Status
-- Repo ini: `osan343/osan343.github.io` (cabang `master`), **privat**, jadi GitHub Pages belum aktif dan website **belum tayang**. harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
+- Repo ini: `harmoni-veneer/harmoni-veneer.github.io` (cabang `master`), **publik sejak 29 Nov 2026**, GitHub Pages dari `master` (root, `.nojekyll`), alamat https://harmoni-veneer.github.io. harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
 - Dipindah dari cabang `website-draft` di repo `osan343/stok-rekon` pada 28/11/2026 (riwayat commit ikut). Website pribadi lama (2017) yang dulu ada di repo ini sudah dihapus atas permintaan Fred.
 - Rencana tayang: ubah repo jadi Public, nyalakan Pages, pasang domain harmoniveneer.com; transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
 - Pratinjau terakhir: artifact Claude https://claude.ai/artifact/Q1BUBKSE8fX8Aoxvqkg4Lc
