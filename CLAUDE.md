@@ -36,4 +36,6 @@
 - Foto hi-res Fritz Kohl (29 Nov 2026): asli di `img/hires/` (37 spesies + 9 foto suasana/close-up: fritzkohl*, walnut-log, walnut-bundle, *-closeup, figured-maple, smoke-eucalyptus-figured, belum dipakai). Versi web tegak 800 px di `img/fk/fk-<nama>.jpg`; di katalog tampil sebagai pita lebar, saat kursor di atasnya muncul foto tegak utuh (`.pop`, kolom ke-7 `FK` = 1). Semua 37 spesies sudah memakai foto hi-res (European Cherry menyusul 29 Nov 2026).
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
+- Fred ingin kartu layanan **Hot press** (mungkin), **CNC & laser cutting** diganti **video yang otomatis main saat pengunjung scroll ke bagian itu** (IntersectionObserver, `muted playsinline loop`, poster foto). Tunggu video dari Fred; ingatkan dia.
+- Galeri beranda (29 Nov 2026): natural (foto FK) dan rekon berselang-seling, geser otomatis tiap 3,5 detik, berhenti saat disentuh/kursor di atasnya. Peta: `q=Harmoni Veneer, Meruya, Jakarta Barat` (perlu dicek Fred; kalau meleset, minta link Sematkan peta dari Google Maps).
 - Setelah DNS aktif: centang Enforce HTTPS di Settings → Pages; cek www dan /stok-rekon. Lalu pandu transfer domain dari Wix ke Cloudflare (paling lambat Feb 2027).
