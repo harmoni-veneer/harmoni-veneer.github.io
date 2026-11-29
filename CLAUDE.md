@@ -8,7 +8,8 @@
 ## Status
 - Repo ini: `harmoni-veneer/harmoni-veneer.github.io` (cabang `master`), **publik sejak 29 Nov 2026**, GitHub Pages dari `master` (root, `.nojekyll`), alamat https://harmoni-veneer.github.io. harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
 - Dipindah dari cabang `website-draft` di repo `osan343/stok-rekon` pada 28/11/2026 (riwayat commit ikut). Website pribadi lama (2017) yang dulu ada di repo ini sudah dihapus atas permintaan Fred.
-- Rencana tayang: ubah repo jadi Public, nyalakan Pages, pasang domain harmoniveneer.com; transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
+- 29 Nov 2026: domain dipindah ke DNS Cloudflare (nameserver tim/wally.ns.cloudflare.com diisi di Wix, domain di-unassign dari situs Wix "Harmoni Veneer EN"). Cloudflare: 4 A ke 185.199.108–111.153 + CNAME www → harmoni-veneer.github.io, semua DNS only (abu-abu). GitHub Pages custom domain harmoniveneer.com sudah diisi (file `CNAME`). Sisa: tunggu DNS aktif, lalu centang Enforce HTTPS.
+- Rencana selanjutnya: transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
 - Pratinjau terakhir: artifact Claude https://claude.ai/artifact/Q1BUBKSE8fX8Aoxvqkg4Lc
 
 ## Hubungan dengan super app
@@ -35,4 +36,4 @@
 - Foto hi-res Fritz Kohl (29 Nov 2026): asli di `img/hires/` (37 spesies + 9 foto suasana/close-up: fritzkohl*, walnut-log, walnut-bundle, *-closeup, figured-maple, smoke-eucalyptus-figured, belum dipakai). Versi web tegak 800 px di `img/fk/fk-<nama>.jpg`; di katalog tampil sebagai pita lebar, saat kursor di atasnya muncul foto tegak utuh (`.pop`, kolom ke-7 `FK` = 1). Semua 37 spesies sudah memakai foto hi-res (European Cherry menyusul 29 Nov 2026).
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
-- Pasang website: ubah repo jadi Public, Settings → Pages (cabang `master`, folder root), isi Custom domain harmoniveneer.com, lalu pandu transfer domain.
+- Setelah DNS aktif: centang Enforce HTTPS di Settings → Pages; cek www dan /stok-rekon. Lalu pandu transfer domain dari Wix ke Cloudflare (paling lambat Feb 2027).
