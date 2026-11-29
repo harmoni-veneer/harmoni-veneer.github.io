@@ -82,7 +82,7 @@ p{margin:0 0 18px}
 .gal-nav button:hover{border-color:var(--ink)}
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,48px) 12px;scrollbar-width:none;max-width:1240px;margin:0 auto}
 .gal::-webkit-scrollbar{display:none}
-.sw{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start;margin:0;text-decoration:none}
+.sw{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start;margin:0;text-decoration:none;color:inherit}
 .sw img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:filter .3s}
 .sw:hover img{filter:brightness(1.06)}
 .sw figcaption{padding-top:12px;font-size:.95rem;line-height:1.4}
@@ -203,7 +203,7 @@ p{margin:0 0 18px}
 
 <section class="band soft" id="galeri" style="padding-bottom:clamp(72px,9vw,120px)">
   <div class="wrap gal-head">
-    <div><span class="label">Galeri veneer</span><h2>Contoh dari gudang kami</h2></div>
+    <div><span class="label">Galeri veneer</span><h2>Natural veneer dan veneer rekon</h2></div>
     <div class="gal-nav"><button id="prev" aria-label="Sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="gal" id="gal" tabindex="0" aria-label="Galeri contoh veneer"></div>
@@ -275,9 +275,9 @@ p{margin:0 0 18px}
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/harmoniveneer/" target="_blank" rel="noopener">@harmoniveneer</a></dd>
       <dt>Jam buka</dt><dd>Senin–Jumat, 08.30–16.30</dd>
     </dl>
-    <iframe class="map" title="Peta lokasi Harmoni Veneer" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jl.+Tekukur+Kavling+DKI+Blok+120+Meruya+Jakarta+Barat&amp;output=embed"></iframe>
+    <iframe class="map" title="Peta lokasi Harmoni Veneer" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Harmoni+Veneer&amp;ll=-6.2014283,106.7335423&amp;z=17&amp;output=embed"></iframe>
   </div>
-  <div class="legal"><div class="wrap"><span>© <span id="yr">2026</span> PT Bukit Damai Harmoni</span><span><a href="https://harmoni-veneer.github.io/stok-rekon/">Cek stok rekon</a> &nbsp; <a href="https://harmoni-veneer.github.io/portal/">Login karyawan</a></span></div></div>
+  <div class="legal"><div class="wrap"><span>© <span id="yr">2026</span> PT Bukit Damai Harmoni</span><span><a href="/stok-rekon/">Cek stok rekon</a> &nbsp; <a href="/portal/">Login karyawan</a></span></div></div>
 </footer>
 
 <a class="wa-float wa" href="#" data-wa="Halo Harmoni Veneer, saya ingin tanya stok veneer." aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
@@ -287,15 +287,38 @@ p{margin:0 0 18px}
   const WA = "6281282078823";
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
 
-  const SW = [["walnut-3955s","Walnut lurus","3955S"],["santos-rosewood-806s","Santos Rosewood","806S"],["white-oak-700c","White Oak kembang","700C"],["jati-305q","Jati lurus","305Q"],
+  // galeri: natural (foto Fritz Kohl) dan rekon (foto gudang) berselang-seling, geser otomatis
+  const NAT = [["fk-walnut-burl","Walnut Burl"],["fk-american-white-oak","American White Oak"],["fk-santos-rosewood","Santos Rosewood"],["fk-figured-sycamore","Figured Sycamore"],
+    ["fk-zebra","Zebrawood"],["fk-olive-ash-burl","Olive Ash Burl"],["fk-european-cherry","European Cherry"],["fk-wenge","Wenge"],
+    ["fk-birdseye-maple","Birdseye Maple"],["fk-bubinga","Bubinga"],["fk-quilted-maple","Quilted Maple"],["fk-sapele","Sapele"]];
+  const REK = [["walnut-3955s","Walnut lurus","3955S"],["santos-rosewood-806s","Santos Rosewood","806S"],["white-oak-700c","White Oak kembang","700C"],["jati-305q","Jati lurus","305Q"],
     ["ebony-2872s","Ebony","2872S"],["amara-ebony-2088s","Amara Ebony","2088S"],["oak-silver","Oak Silver","Lurus"],["oak-washed-8s","Washed Oak","8S"],
     ["marble-3420","Marble","3420"],["mappa-light-burl","Mappa Burl","Light"],["oak-sawtooth-a28c","Oak Sawtooth","A28C"],["walnut-292c","Walnut kembang","292C"]];
+  const kata = (n) => encodeURIComponent(n.split(" ")[0].toLowerCase());
+  const SW = NAT.flatMap(([f, n], i) => [
+    `<a class="sw" href="katalog.html#natural-${kata(n)}"><img loading="lazy" src="img/fk/${f}.jpg" alt="Natural veneer ${n}"><figcaption>${n}<span>Natural veneer</span></figcaption></a>`,
+    `<a class="sw" href="katalog.html#rekon-${kata(REK[i][1])}"><img loading="lazy" src="img/${REK[i][0]}.jpg" alt="Veneer rekon ${REK[i][1]} ${REK[i][2]}"><figcaption>${REK[i][1]}<span>Veneer rekon ${REK[i][2]}</span></figcaption></a>`]);
   const gal = document.getElementById("gal");
-  gal.innerHTML = SW.map(([f, n, k]) => `<figure class="sw"><img loading="lazy" src="img/${f}.jpg" alt="Veneer rekon ${n} ${k}"><figcaption>${n}<span>${k}</span></figcaption></figure>`).join("");
+  gal.innerHTML = SW.join("");
   const step = () => gal.querySelector(".sw").offsetWidth + 18;
-  document.getElementById("prev").addEventListener("click", () => gal.scrollBy({ left: -step(), behavior: "smooth" }));
-  document.getElementById("next").addEventListener("click", () => gal.scrollBy({ left: step(), behavior: "smooth" }));
-  gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") gal.scrollBy({ left: step() }); if (e.key === "ArrowLeft") gal.scrollBy({ left: -step() }); });
+  const geser = (arah) => {
+    const ujung = gal.scrollLeft + gal.clientWidth >= gal.scrollWidth - 4;
+    if (arah > 0 && ujung) gal.scrollTo({ left: 0, behavior: "smooth" });
+    else if (arah < 0 && gal.scrollLeft <= 4) gal.scrollTo({ left: gal.scrollWidth, behavior: "smooth" });
+    else gal.scrollBy({ left: arah * step(), behavior: "smooth" });
+  };
+  let galT, galDiam = false, galTampak = false;
+  const galPlay = () => { clearInterval(galT); if (!galDiam && galTampak && !matchMedia("(prefers-reduced-motion: reduce)").matches) galT = setInterval(() => geser(1), 3500); };
+  const galJeda = () => { galDiam = true; clearInterval(galT); };
+  const galLanjut = () => { galDiam = false; galPlay(); };
+  document.getElementById("prev").addEventListener("click", () => { geser(-1); galPlay(); });
+  document.getElementById("next").addEventListener("click", () => { geser(1); galPlay(); });
+  gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") geser(1); if (e.key === "ArrowLeft") geser(-1); });
+  gal.addEventListener("mouseenter", galJeda); gal.addEventListener("mouseleave", galLanjut);
+  gal.addEventListener("focusin", galJeda); gal.addEventListener("focusout", galLanjut);
+  gal.addEventListener("touchstart", () => { galJeda(); clearTimeout(gal._t); }, { passive: true });
+  gal.addEventListener("touchend", () => { gal._t = setTimeout(galLanjut, 5000); }, { passive: true });
+  new IntersectionObserver(([e]) => { galTampak = e.isIntersecting; galPlay(); }, { threshold: 0.3 }).observe(gal);
 
   const slides = [...document.querySelectorAll(".slide")], dots = [...document.querySelectorAll("#dots button")];
   let cur = 0, timer;
