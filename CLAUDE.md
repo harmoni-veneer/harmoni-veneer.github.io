@@ -19,7 +19,7 @@
 ## File
 - `index.html`: halaman utama (gaya terinspirasi fritz-kohl.de: putih, lapang, foto kayu selebar layar). CSS & JS di dalam file.
 - `katalog.html`: katalog veneer. Data ada di dalam `<script>`: array `REKON` (31 foto stok sendiri), `FK` (39 spesies Fritz Kohl yang dijual), `LOKAL` (Jati, Mahoni, Sungkai, Mindi, foto menyusul), `LUM` (kecerahan foto untuk urutan warna).
-- `img/katalog/`: foto rekon (sudah diperbaiki), `img/fk/`: foto Fritz Kohl, `img/xl/`: foto besar beranda, `img/fritz-kohl.svg`: logo Fritz Kohl.
+- `img/katalog/`: foto rekon (sudah diperbaiki), `img/fk/`: foto Fritz Kohl versi web, `img/hires/`: foto asli hi-res Fritz Kohl, `img/xl/`: foto besar beranda, `img/fritz-kohl.svg`: logo Fritz Kohl.
 - `tools/enhance.py`: perbaikan foto ringan (OpenCV): `python3 tools/enhance.py masuk.jpg keluar.jpg 1 900` (1 = ratakan cahaya, 900 = sisi terpanjang).
 - `fonts/montserrat.woff`, `logo.png`.
 
@@ -32,7 +32,7 @@
 - Spesies Fritz Kohl yang dijual dicentang Fred di Sheet https://claude.ai/artifact/L5YUKkHTHqkJxFzLnTThr1 (39 spesies).
 
 ## Berikutnya
-- Ganti foto Fritz Kohl dengan versi hi-res yang akan dikirim Fred (nama file = nama spesies). Simpan lebar ±1200 px, kualitas ±80, rasio tetap 994:400.
+- Foto hi-res Fritz Kohl (29 Nov 2026): asli di `img/hires/` (36 spesies + 9 foto suasana/close-up: fritzkohl*, walnut-log, walnut-bundle, *-closeup, figured-maple, smoke-eucalyptus-figured, belum dipakai). Versi web tegak 800 px di `img/fk/fk-<nama>.jpg`; di katalog tampil sebagai pita lebar, saat kursor di atasnya muncul foto tegak utuh (`.pop`, kolom ke-7 `FK` = 1). Belum ada hi-res: American Mahogany Crotch, European Cherry, Red Gum (masih foto pita lama).
 - Foto veneer lokal (Jati, Mahoni, Sungkai, Mindi) belum ada.
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
 - Pasang website: ubah repo jadi Public, Settings → Pages (cabang `master`, folder root), isi Custom domain harmoniveneer.com, lalu pandu transfer domain.
