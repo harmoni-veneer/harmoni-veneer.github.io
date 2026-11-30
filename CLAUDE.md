@@ -23,6 +23,7 @@
 - `img/katalog/`: foto rekon (sudah diperbaiki), `img/fk/`: foto Fritz Kohl versi web, `img/hires/`: foto asli hi-res Fritz Kohl, `img/xl/`: foto besar beranda, `img/fritz-kohl.svg`: logo Fritz Kohl.
 - `tools/enhance.py`: perbaikan foto ringan (OpenCV): `python3 tools/enhance.py masuk.jpg keluar.jpg 1 900` (1 = ratakan cahaya, 900 = sisi terpanjang).
 - `fonts/montserrat.woff`, `logo.png`.
+- `faq.html`: Pertanyaan umum (30 Nov 2026), 24 pertanyaan dalam 5 kelompok, `<details>` buka-tutup, JSON-LD FAQPage untuk Google. Sumber teks: dokumen Claude Docs "Draft FAQ website Harmoni Veneer" (https://claude.ai/artifact/CFz2gJ5ruaCzfW2jeX5Luh) yang diedit Fred; pertanyaan yang jawabannya masih [ISI] tidak dipasang. Tautan FAQ di menu beranda/katalog dan footer.
 
 ## Keputusan yang sudah final
 - Huruf Montserrat; putih, tinta walnut #231C17, aksen merah logo #A8222F, footer walnut gelap.
