@@ -6,9 +6,9 @@
 - Konfirmasi rencana sebelum pekerjaan besar. Fred meninjau semua teks website sebelum tayang.
 
 ## Status
-- Repo ini: `harmoni-veneer/harmoni-veneer.github.io` (cabang `master`), **publik sejak 29 Nov 2026**, GitHub Pages dari `master` (root, `.nojekyll`), alamat https://harmoni-veneer.github.io. harmoniveneer.com masih di Wix (domain berlaku sampai 23 Maret 2027).
+- Repo ini: `harmoni-veneer/harmoni-veneer.github.io` (cabang `master`), **publik sejak 29 Nov 2026**, GitHub Pages dari `master` (root, `.nojekyll`), alamat https://harmoni-veneer.github.io. harmoniveneer.com tayang dari repo ini sejak 29–30 Nov 2026 (domain masih terdaftar di Wix sampai 23 Maret 2027, DNS di Cloudflare).
 - Dipindah dari cabang `website-draft` di repo `osan343/stok-rekon` pada 28/11/2026 (riwayat commit ikut). Website pribadi lama (2017) yang dulu ada di repo ini sudah dihapus atas permintaan Fred.
-- 29 Nov 2026: domain dipindah ke DNS Cloudflare (nameserver tim/wally.ns.cloudflare.com diisi di Wix, domain di-unassign dari situs Wix "Harmoni Veneer EN"). Cloudflare: 4 A ke 185.199.108–111.153 + CNAME www → harmoni-veneer.github.io, semua DNS only (abu-abu). GitHub Pages custom domain harmoniveneer.com sudah diisi (file `CNAME`). Sisa: tunggu DNS aktif, lalu centang Enforce HTTPS.
+- 29 Nov 2026: domain dipindah ke DNS Cloudflare (nameserver tim/wally.ns.cloudflare.com diisi di Wix, domain di-unassign dari situs Wix "Harmoni Veneer EN"). Cloudflare: 4 A ke 185.199.108–111.153 + CNAME www → harmoni-veneer.github.io, semua DNS only (abu-abu). GitHub Pages custom domain harmoniveneer.com sudah diisi (file `CNAME`). 30 Nov 2026: ditambah 4 AAAA (2606:50c0:8000–8003::153). Cek DNS GitHub tetap gagal (NotServedByPagesError, sertifikat GitHub macet), jadi **https memakai Cloudflare**: semua 9 baris DNS **Proxied (oranye)**, SSL/TLS **Full**, Always Use HTTPS **On**, Browser Cache TTL **Respect Existing Headers**. Keputusan Fred: tetap pakai gembok Cloudflare. Pesan merah di GitHub Pages diabaikan; Enforce HTTPS GitHub tidak dicentang. Jangan ubah SSL ke Flexible (bisa berputar).
 - Rencana selanjutnya: transfer domain dari Wix ke Cloudflare paling lambat Februari 2027, baru setelah itu langganan Wix dihentikan.
 - Pratinjau terakhir: artifact Claude https://claude.ai/artifact/Q1BUBKSE8fX8Aoxvqkg4Lc
 
@@ -38,4 +38,4 @@
 - Tambah foto suasana (gudang, mesin press, hasil proyek) bila Fred mengirimnya.
 - Fred ingin kartu layanan **Hot press** (mungkin), **CNC & laser cutting** diganti **video yang otomatis main saat pengunjung scroll ke bagian itu** (IntersectionObserver, `muted playsinline loop`, poster foto). Tunggu video dari Fred; ingatkan dia.
 - Galeri beranda (29 Nov 2026): natural (foto FK) dan rekon berselang-seling, geser otomatis tiap 3,5 detik, berhenti saat disentuh/kursor di atasnya. Peta: listing Google Maps "Harmoni Veneer" (-6.2014283, 106.7335423, place 0x2e69f7671f7a37ed:0x1e55a0bcc728e4f7), dikonfirmasi Fred 29 Nov 2026.
-- Setelah DNS aktif: centang Enforce HTTPS di Settings → Pages; cek www dan /stok-rekon. Lalu pandu transfer domain dari Wix ke Cloudflare (paling lambat Feb 2027).
+- Pandu transfer domain dari Wix ke Cloudflare (paling lambat Feb 2027), lalu hentikan langganan Wix.
